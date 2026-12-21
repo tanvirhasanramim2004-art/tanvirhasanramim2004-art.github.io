@@ -2,494 +2,693 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tanvir Hasan Ramim | Portfolio</title>
-<meta name="description" content="Official portfolio of Tanvir Hasan Ramim, writer, journalist and scriptwriter from Bangladesh.">
-
-<style>
-
-/* =================================
-   MIDNIGHT EDITORIAL
-   Tanvir Hasan Ramim Portfolio
-================================= */
-
-:root {
-  --bg: #17191D;
-  --surface: #202226;
-  --surface-light: #292B30;
-  --text: #F2EFE8;
-  --muted: #B9B6AE;
-  --accent: #C69B72;
-  --border: #393A3D;
-  --hover: #D9B58F;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  line-height: 1.7;
-}
-
-/* NAVIGATION */
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 24px 7%;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: var(--text);
-}
-
-nav a {
-  color: var(--text);
-  text-decoration: none;
-  margin: 0 12px;
-  font-size: 15px;
-  transition: color 0.3s ease;
-}
-
-nav a:hover {
-  color: var(--accent);
-}
-
-button {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--accent);
-  padding: 10px 20px;
-  border-radius: 30px;
-  cursor: pointer;
-  font-size: 15px;
-  transition: all 0.3s ease;
-}
-
-button:hover {
-  background: var(--accent);
-  color: var(--bg);
-}
-
-/* HERO SECTION */
-
-.hero {
-  min-height: 650px;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: center;
-  gap: 50px;
-  padding: 100px 9%;
-}
-
-.eyebrow {
-  color: var(--accent);
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(55px, 8vw, 105px);
-  line-height: 0.98;
-  margin: 35px 0 25px;
-  letter-spacing: -4px;
-  color: var(--text);
-}
-
-.role {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.intro {
-  max-width: 520px;
-  color: var(--muted);
-  margin-top: 22px;
-}
-
-/* PORTRAIT */
-
-.portrait {
-  width: 100%;
-  height: 480px;
-  object-fit: cover;
-  background: var(--surface-light);
-  border: 1px solid var(--border);
-}
-
-/* ABOUT AND OTHER SECTIONS */
-
-.section {
-  padding: 90px 9%;
-  border-top: 1px solid var(--border);
-  background: var(--bg);
-}
-
-.section h2 {
-  font-family: Georgia, serif;
-  font-size: 48px;
-  margin: 18px 0;
-  color: var(--text);
-}
-
-.about-text {
-  max-width: 760px;
-  font-size: 18px;
-  color: var(--muted);
-  line-height: 1.9;
-}
-
-/* SELECTED WORKS */
-
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
-  margin-top: 35px;
-}
-
-.work {
-  padding: 30px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  min-height: 130px;
-  transition: all 0.3s ease;
-}
-
-.work:hover {
-  background: var(--surface-light);
-  border-color: var(--accent);
-  transform: translateY(-4px);
-}
-
-.work h3 {
-  font-family: Georgia, serif;
-  font-size: 25px;
-  color: var(--text);
-}
-
-/* CONTACT */
-
-#contact {
-  background: var(--surface);
-}
-
-#contact p {
-  color: var(--muted);
-  margin-top: 15px;
-}
-
-#contact a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-/* FOOTER */
-
-footer {
-  padding: 45px 9%;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  background: var(--bg);
-  font-size: 14px;
-}
-
-/* SELECTION */
-
-::selection {
-  background: var(--accent);
-  color: var(--bg);
-}
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 700px) {
-
-  nav {
-    padding: 20px 5%;
-    flex-wrap: wrap;
-    gap: 15px;
-  }
-
-  nav div:nth-child(2) {
-    order: 3;
-    width: 100%;
-  }
-
-  nav a {
-    margin: 0 7px;
-    font-size: 13px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 65px 7%;
-    gap: 35px;
-  }
-
-  .portrait {
-    height: 380px;
-  }
-
-  h1 {
-    letter-spacing: -2px;
-  }
-
-  .section {
-    padding: 65px 7%;
-  }
-
-  .section h2 {
-    font-size: 36px;
-  }
-
-  .work-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-body {
-  background: #f5f3ee;
-  color: #20201e;
-  font-family: Arial, sans-serif;
-  line-height: 1.7;
-}
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 24px 7%;
-  border-bottom: 1px solid #dedbd3;
-}
-
-.logo { font-size: 25px; font-weight: bold; }
-
-nav a {
-  color: inherit;
-  text-decoration: none;
-  margin: 0 12px;
-}
-
-button {
-  border: 1px solid #c9c5bb;
-  background: transparent;
-  padding: 10px 20px;
-  border-radius: 30px;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-.hero {
-  min-height: 650px;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: center;
-  gap: 50px;
-  padding: 100px 9%;
-}
-
-.eyebrow {
-  color: #966b58;
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(55px, 8vw, 105px);
-  line-height: 0.98;
-  margin: 35px 0 25px;
-  letter-spacing: -4px;
-}
-
-.role { font-size: 18px; font-weight: 600; }
-
-.intro {
-  max-width: 520px;
-  color: #68655f;
-  margin-top: 22px;
-}
-
-.portrait {
-  width: 100%;
-  height: 480px;
-  object-fit: cover;
-  background: #ded8ca;
-}
-
-.section {
-  padding: 90px 9%;
-  border-top: 1px solid #dedbd3;
-}
-
-.section h2 {
-  font: 48px Georgia, serif;
-  margin: 18px 0;
-}
-
-.about-text {
-  max-width: 760px;
-  font-size: 18px;
-  color: #5e5b55;
-  line-height: 1.9;
-}
-
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
-  margin-top: 35px;
-}
-
-.work {
-  padding: 30px;
-  border: 1px solid #dedbd3;
-  min-height: 130px;
-}
-
-.work h3 { font: 25px Georgia, serif; }
-
-footer {
-  padding: 45px 9%;
-  border-top: 1px solid #dedbd3;
-  color: #777;
-}
-
-@media(max-width: 700px) {
-  nav { padding: 20px 5%; flex-wrap: wrap; gap: 15px; }
-  nav div:nth-child(2) { order: 3; width: 100%; }
-  nav a { margin: 0 7px; font-size: 13px; }
-  .hero { grid-template-columns: 1fr; padding: 65px 7%; }
-  .portrait { height: 380px; }
-  h1 { letter-spacing: -2px; }
-  .section { padding: 65px 7%; }
-  .work-grid { grid-template-columns: 1fr; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tanvir Hasan Ramim | Writer & Journalist</title>
+
+  <meta name="description" content="Official portfolio of Tanvir Hasan Ramim — Writer, Journalist, Scriptwriter and Mime Artist.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #17191d;
+      --surface: #202329;
+      --surface-light: #292d33;
+      --text: #f2efe8;
+      --muted: #aaa9a3;
+      --accent: #c69b72;
+      --accent-light: #dfb991;
+      --border: #393c42;
+      --heading-font: 'Cormorant Garamond', 'Noto Serif Bengali', serif;
+      --body-font: 'DM Sans', 'Noto Serif Bengali', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, 88%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(23, 25, 29, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      font-family: var(--heading-font);
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-light);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 55px 0 90px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .cover-frame {
+      width: 100%;
+      aspect-ratio: 16 / 6;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 55px;
+    }
+
+    .cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      align-items: end;
+      gap: 40px;
+    }
+
+    .hero h1 {
+      font-family: var(--heading-font);
+      font-size: clamp(65px, 10vw, 120px);
+      font-weight: 500;
+      line-height: 0.85;
+      letter-spacing: -3px;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .profession {
+      color: var(--accent-light);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 430px;
+      margin-top: 18px;
+    }
+
+    .hero-side {
+      border-left: 1px solid var(--border);
+      padding-left: 25px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero-side strong {
+      display: block;
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    /* GENERAL SECTION */
+
+    section {
+      padding: 90px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 4px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-family: var(--heading-font);
+      font-size: clamp(42px, 6vw, 65px);
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 30px;
+    }
+
+    .section-title span {
+      color: var(--accent);
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .about-text p {
+      margin-bottom: 18px;
+    }
+
+    .about-note {
+      padding: 30px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      font-family: var(--heading-font);
+      font-size: 28px;
+      line-height: 1.4;
+    }
+
+    /* WORK */
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 32px;
+      min-height: 190px;
+      transition: 0.3s;
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .work-number {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .work-card h3 {
+      font-family: var(--heading-font);
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .work-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* FEATURED WORK */
+
+    .featured {
+      background: var(--surface);
+    }
+
+    .featured-box {
+      border: 1px solid var(--border);
+      padding: 45px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .featured-box h3 {
+      font-family: var(--heading-font);
+      font-size: 55px;
+      font-weight: 500;
+      color: var(--accent-light);
+    }
+
+    .featured-box p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    /* BANGLA */
+
+    .bangla {
+      font-family: 'Noto Serif Bengali', serif;
+    }
+
+    .bangla-note {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 2;
+      max-width: 750px;
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .contact-box h2 {
+      font-family: var(--heading-font);
+      font-size: clamp(45px, 7vw, 75px);
+      font-weight: 500;
+    }
+
+    .contact-box h2 span {
+      color: var(--accent);
+    }
+
+    .contact-text {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      padding: 13px 25px;
+      border: 1px solid var(--accent);
+      color: var(--accent-light);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .contact-link:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 760px) {
+      nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px 0;
+      }
+
+      .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-links a {
+        font-size: 10px;
+      }
+
+      .hero {
+        padding-top: 35px;
+      }
+
+      .cover-frame {
+        aspect-ratio: 4 / 3;
+        margin-bottom: 35px;
+      }
+
+      .hero-content,
+      .about-grid,
+      .featured-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: clamp(58px, 16vw, 85px);
+      }
+
+      .hero-side {
+        margin-top: 10px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-box {
+        padding: 25px;
+      }
+
+      .featured-box h3 {
+        font-size: 43px;
+      }
+
+      .about-grid {
+        gap: 30px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<nav>
-  <div class="logo">THR.</div>
-  <div>
-    <a href="#about" data-en="About" data-bn="পরিচিতি">About</a>
-    <a href="#works" data-en="Works" data-bn="কাজ">Works</a>
-    <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
-  </div>
-  <button onclick="toggleLanguage()" id="langButton">বাংলা</button>
-</nav>
+  <!-- NAVIGATION -->
+  <header>
+    <nav class="container">
+      <a href="#" class="logo">THR.</a>
 
-<header class="hero">
-  <div>
-    <div class="eyebrow"
-      data-en="PERSONAL PORTFOLIO · DHAKA, BANGLADESH"
-      data-bn="ব্যক্তিগত পোর্টফোলিও · ঢাকা, বাংলাদেশ">
-      PERSONAL PORTFOLIO · DHAKA, BANGLADESH
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#journalism">Journalism</a></li>
+        <li><a href="#cinema">Cinema</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOMEPAGE -->
+    <div class="hero container">
+
+      <p class="eyebrow">Personal Portfolio · Dhaka, Bangladesh</p>
+
+      <div class="cover-frame">
+        <img src="cover.webp"
+             alt="Tanvir Hasan Ramim — Portfolio Cover">
+      </div>
+
+      <div class="hero-content">
+
+        <div>
+          <h1>Tanvir Hasan<br><span>Ramim.</span></h1>
+
+          <p class="profession">
+            Writer · Journalist · Scriptwriter · Mime Artist
+          </p>
+
+          <p class="hero-description">
+            Exploring human stories through writing, journalism
+            and creative expression.
+          </p>
+        </div>
+
+        <div class="hero-side">
+          <strong>ABOUT MY WORK</strong>
+          Stories, words and visual expressions.
+          A creative journey shaped by people,
+          society and everyday life.
+        </div>
+
+      </div>
     </div>
 
-    <h1>Tanvir<br>Hasan<br>Ramim</h1>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
 
-    <div class="role"
-      data-en="Writer · Journalist · Scriptwriter · Mime Artist"
-      data-bn="লেখক · সাংবাদিক · চিত্রনাট্যকার · মূকাভিনয়শিল্পী">
-      Writer · Journalist · Scriptwriter · Mime Artist
+        <p class="section-label">01 / About</p>
+
+        <div class="about-grid">
+
+          <div>
+            <h2 class="section-title">
+              A life shaped<br>by <span>stories.</span>
+            </h2>
+          </div>
+
+          <div class="about-text">
+            <p>
+              I am Tanvir Hasan Ramim, a writer, journalist,
+              scriptwriter and mime artist from Bangladesh.
+            </p>
+
+            <p>
+              My work explores human experiences, social realities
+              and the small details of everyday life. I believe
+              every person carries a story worth telling.
+            </p>
+
+            <p>
+              Through literature, journalism, screenwriting and
+              performing arts, I try to understand people and
+              express the world around me.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="about-note bangla">
+          “মানুষের গল্প, জীবনের গল্প—শব্দে, দৃশ্যে ও অভিব্যক্তিতে।”
+        </div>
+
+      </div>
+    </section>
+
+    <!-- WRITING -->
+    <section id="writing">
+      <div class="container">
+
+        <p class="section-label">02 / Literature</p>
+
+        <h2 class="section-title">
+          Writing & <span>Literature.</span>
+        </h2>
+
+        <div class="work-grid">
+
+          <article class="work-card">
+            <p class="work-number">01 — FICTION</p>
+            <h3>Short Stories</h3>
+            <p>
+              Fiction, human relationships and stories
+              inspired by everyday life.
+            </p>
+          </article>
+
+          <article class="work-card">
+            <p class="work-number">02 — CREATIVE WRITING</p>
+            <h3>Literary Works</h3>
+            <p>
+              Essays, reflections and creative expressions
+              through words.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNALISM -->
+    <section id="journalism">
+      <div class="container">
+
+        <p class="section-label">03 / Journalism</p>
+
+        <h2 class="section-title">
+          Journalism & <span>Stories.</span>
+        </h2>
+
+        <div class="about-grid">
+
+          <div>
+            <p class="about-text">
+              Reporting, features and human-interest stories
+              focused on society, people and contemporary issues.
+            </p>
+          </div>
+
+          <div class="about-text">
+            <p>
+              Published writing and journalistic work have
+              appeared in national publications, including
+              Prothom Alo and Protidiner Bangladesh.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CINEMA -->
+    <section id="cinema" class="featured">
+      <div class="container">
+
+        <p class="section-label">04 / Screenwriting & Cinema</p>
+
+        <div class="featured-box">
+
+          <div>
+            <h3>নীল রেইনকোট</h3>
+            <p class="profession">NEEL RAINCOAT</p>
+          </div>
+
+          <div>
+            <p>
+              A drama written by Tanvir Hasan Ramim.
+              Screenwriting is another way of exploring
+              human stories through characters, dialogue
+              and visual narratives.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFORMING ARTS -->
+    <section id="performing-arts">
+      <div class="container">
+
+        <p class="section-label">05 / Performing Arts</p>
+
+        <h2 class="section-title">
+          Mime & <span>Expression.</span>
+        </h2>
+
+        <p class="bangla-note bangla">
+          শব্দ ছাড়াও মানুষের অনুভূতি প্রকাশ করা যায়।
+          মূকাভিনয় আমার কাছে সেই নীরব ভাষার এক শিল্পিত প্রকাশ।
+        </p>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+
+        <p class="section-label">06 / Get in touch</p>
+
+        <div class="contact-box">
+
+          <div>
+            <h2>Let's talk<br><span>stories.</span></h2>
+
+            <p class="contact-text">
+              For writing, journalism and creative collaborations.
+            </p>
+          </div>
+
+          <a href="mailto:YOUR-EMAIL@example.com"
+             class="contact-link">
+            Contact Me →
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+      <p>© 2026 Tanvir Hasan Ramim. All rights reserved.</p>
+      <p>Made with stories & imagination.</p>
     </div>
-
-    <p class="intro"
-      data-en="Exploring human stories through writing, journalism and creative expression."
-      data-bn="লেখালেখি, সাংবাদিকতা ও সৃজনশীল প্রকাশের মধ্য দিয়ে মানুষের গল্প অনুসন্ধান করি।">
-      Exploring human stories through writing, journalism and creative expression.
-    </p>
-  </div>
-
-  <div>
-    <img class="portrait" src="images/portrait.jpg"
-      alt="Portrait of Tanvir Hasan Ramim">
-  </div>
-</header>
-
-<section class="section" id="about">
-  <div class="eyebrow" data-en="A LITTLE ABOUT ME" data-bn="আমার সম্পর্কে">
-    A LITTLE ABOUT ME
-  </div>
-  <h2 data-en="Stories. People. Expressions."
-      data-bn="গল্প। মানুষ। প্রকাশ।">
-    Stories. People. Expressions.
-  </h2>
-
-  <p class="about-text"
-    data-en="I am Tanvir Hasan Ramim, a writer, journalist and scriptwriter from Bangladesh. My work explores human stories, social realities, literature and creative expression. Alongside writing and journalism, I am involved in scriptwriting, mime and cultural activities. I believe every story has a voice, and my work is an attempt to give that voice a meaningful expression."
-    data-bn="আমি তানভীর হাসান রামিম। বাংলাদেশের একজন লেখক, সাংবাদিক ও চিত্রনাট্যকার। মানুষের গল্প, সমাজের বাস্তবতা, সাহিত্য এবং সৃজনশীল প্রকাশ আমার কাজের প্রধান অনুষঙ্গ। লেখালেখি ও সাংবাদিকতার পাশাপাশি চিত্রনাট্য, মূকাভিনয় এবং সাংস্কৃতিক কর্মকাণ্ডের সঙ্গে যুক্ত রয়েছি। আমি বিশ্বাস করি, প্রতিটি গল্পের নিজস্ব একটি কণ্ঠস্বর আছে। আমার কাজ সেই কণ্ঠস্বরকে অর্থবহভাবে প্রকাশ করার চেষ্টা।">
-    I am Tanvir Hasan Ramim, a writer, journalist and scriptwriter from Bangladesh. My work explores human stories, social realities, literature and creative expression. Alongside writing and journalism, I am involved in scriptwriting, mime and cultural activities. I believe every story has a voice, and my work is an attempt to give that voice a meaningful expression.
-  </p>
-</section>
-
-<section class="section" id="works">
-  <div class="eyebrow" data-en="SELECTED INTERESTS" data-bn="আমার কাজের ক্ষেত্র">
-    SELECTED INTERESTS
-  </div>
-  <h2 data-en="What I do" data-bn="যেসব কাজ করি">What I do</h2>
-
-  <div class="work-grid">
-    <div class="work"><h3>Writing & Literature</h3></div>
-    <div class="work"><h3>Journalism</h3></div>
-    <div class="work"><h3>Screenwriting & Cinema</h3></div>
-    <div class="work"><h3>Mime & Performing Arts</h3></div>
-  </div>
-</section>
-
-<section class="section" id="contact">
-  <div class="eyebrow" data-en="GET IN TOUCH" data-bn="যোগাযোগ">
-    GET IN TOUCH
-  </div>
-  <h2 data-en="Let's connect." data-bn="যোগাযোগ করা যাক।">
-    Let's connect.
-  </h2>
-  <p>Email: YOUR-EMAIL@example.com</p>
-</section>
-
-<footer>
-  © 2026 Tanvir Hasan Ramim. All rights reserved.
-</footer>
-
-<script>
-let currentLanguage = "en";
-
-function toggleLanguage() {
-  currentLanguage = currentLanguage === "en" ? "bn" : "en";
-
-  document.querySelectorAll("[data-en]").forEach(element => {
-    element.textContent = element.getAttribute("data-" + currentLanguage);
-  });
-
-  document.getElementById("langButton").textContent =
-    currentLanguage === "en" ? "বাংলা" : "English";
-
-  document.documentElement.lang = currentLanguage;
-}
-</script>
+  </footer>
 
 </body>
 </html>
