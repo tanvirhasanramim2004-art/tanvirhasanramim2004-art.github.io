@@ -1662,7 +1662,7 @@
 
         const category = getCategoryName(work.category);
         const image = work.image
-          ? `<img src="${escapeHTML(work.image)}" alt="${escapeHTML(title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'work-image-placeholder\\'>${iconSvg(categoryIcons[work.category] || "book")}</div>'">`
+          ? `<img src="${escapeHTML(work.image)}" alt="${escapeHTML(title)}" loading="lazy" data-fallback="${categoryIcons[work.category] || 'book'}">`
           : `<div class="work-image-placeholder">${iconSvg(categoryIcons[work.category] || "book")}</div>`;
 
         const publisher = work.publisher
@@ -1698,6 +1698,13 @@
           </article>`;
       }).join("");
     }
+
+    /* Show an icon if a work image fails to load */
+    worksGrid.addEventListener("error", event => {
+      const img = event.target;
+      if (!img.dataset.fallback) return;
+      img.outerHTML = `<div class="work-image-placeholder"><span class="icon">${iconSvg(img.dataset.fallback)}</span></div>`;
+    }, true);
 
     async function loadWorks() {
       worksGrid.innerHTML = `
