@@ -12,6 +12,7 @@ content:
     format: json
     create:
       label: Add New Work
+
     view:
       primary: titleBn
       fields:
@@ -22,6 +23,7 @@ content:
       default:
         sort: date
         order: desc
+
     fields:
       - name: titleBn
         label: বাংলা শিরোনাম
@@ -44,6 +46,8 @@ content:
             - { value: drama, label: নাটক }
             - { value: shortfilm, label: শর্টফিল্ম }
             - { value: mime, label: মূকাভিনয় }
+            - { value: letter, label: চিঠি }
+
       - name: publisher
         label: প্রকাশক বা প্রকাশনার নাম
         type: string
