@@ -1,73 +1,1178 @@
 
-media:
-  input: uploads
-  output: /uploads
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-content:
-  - name: works
-    label: Works Archive
-    type: collection
-    path: data/works
-    filename: "{primary}.json"
-    format: json
-    create:
-      label: Add New Work
+<title>Tanvir Hasan Ramim | Portfolio</title>
 
-    view:
-      primary: titleBn
-      fields:
-        - titleBn
-        - category
-        - publisher
-        - date
-      default:
-        sort: date
-        order: desc
+<meta name="description" content="Official portfolio of Tanvir Hasan Ramim — Writer, Journalist, Drama Writer and Mime Artist.">
 
-    fields:
-      - name: titleBn
-        label: বাংলা শিরোনাম
-        type: string
-        required: true
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-      - name: titleEn
-        label: English Title
-        type: string
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-      - name: category
-        label: কাজের ধরন
-        type: select
-        options:
-          values:
-            - { value: story, label: গল্প }
-            - { value: poetry, label: কবিতা }
-            - { value: news, label: সংবাদ }
-            - { value: feature, label: ফিচার }
-            - { value: drama, label: নাটক }
-            - { value: shortfilm, label: শর্টফিল্ম }
-            - { value: mime, label: মূকাভিনয় }
-            - { value: letter, label: চিঠি }
+<style>
+:root {
+  --bg: #17191d;
+  --surface: #202329;
+  --surface2: #292d33;
+  --text: #f2efe8;
+  --muted: #aaa9a3;
+  --accent: #c69b72;
+  --accent-light: #dfb991;
+  --border: #393c42;
+  --heading: 'Cormorant Garamond', 'Noto Serif Bengali', serif;
+  --body: 'DM Sans', 'Noto Serif Bengali', sans-serif;
+}
 
-      - name: publisher
-        label: প্রকাশক বা প্রকাশনার নাম
-        type: string
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-      - name: date
-        label: প্রকাশের তারিখ
-        type: date
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
 
-      - name: descBn
-        label: বাংলা বিবরণ
-        type: text
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  line-height: 1.75;
+}
 
-      - name: descEn
-        label: English Description
-        type: text
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-      - name: url
-        label: প্রকাশিত কাজের লিংক
-        type: string
+button {
+  font: inherit;
+  cursor: pointer;
+}
 
-      - name: image
-        label: প্রচ্ছদ বা কাজের ছবি
-        type: image
+.container {
+  width: min(1120px, 88%);
+  margin: auto;
+}
+
+.bn {
+  font-family: 'Noto Serif Bengali', serif;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(23,25,29,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-family: var(--heading);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.lang-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent-light);
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+/* HOMEPAGE */
+
+.hero {
+  padding: 45px 0 85px;
+}
+
+.eyebrow,
+.section-label {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.cover {
+  width: 100%;
+  aspect-ratio: 16 / 6;
+  margin: 25px 0 50px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.4fr .6fr;
+  gap: 40px;
+  align-items: end;
+}
+
+.hero h1 {
+  font-family: var(--heading);
+  font-size: clamp(65px, 10vw, 115px);
+  font-weight: 500;
+  line-height: .9;
+  letter-spacing: -3px;
+  margin-bottom: 25px;
+}
+
+.hero h1 span,
+.section-title span {
+  color: var(--accent);
+}
+
+.profession {
+  color: var(--accent-light);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hero-description {
+  color: var(--muted);
+  max-width: 520px;
+  margin-top: 15px;
+}
+
+.hero-side {
+  border-left: 1px solid var(--border);
+  padding-left: 25px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hero-side strong {
+  color: var(--accent);
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 85px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-title {
+  font-family: var(--heading);
+  font-size: clamp(42px, 6vw, 65px);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 15px 0 30px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+}
+
+.about-text {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 2;
+}
+
+.about-text p {
+  margin-bottom: 15px;
+}
+
+.quote {
+  margin-top: 30px;
+  padding: 25px;
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  font-family: 'Noto Serif Bengali', serif;
+  font-size: 20px;
+  line-height: 1.9;
+}
+
+/* WORK ARCHIVE */
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.filter-btn {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 9px 15px;
+  font-size: 12px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+  background: var(--surface);
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.work-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 26px;
+  transition: .3s;
+  min-width: 0;
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.work-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 18px;
+}
+
+.work-type {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.work-card h3 {
+  font-family: var(--heading);
+  font-size: 30px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.work-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.work-date {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.work-link {
+  display: inline-block;
+  color: var(--accent-light);
+  border-bottom: 1px solid var(--accent);
+  margin-top: 17px;
+  font-size: 12px;
+}
+
+.empty-state {
+  padding: 35px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  grid-column: 1 / -1;
+}
+
+/* CINEMA */
+
+.featured {
+  background: var(--surface);
+}
+
+.featured-box {
+  padding: 35px;
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.featured-box h3 {
+  font-family: 'Noto Serif Bengali', serif;
+  color: var(--accent-light);
+  font-size: 48px;
+  font-weight: 500;
+}
+
+.featured-box p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.contact-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  transition: .3s;
+}
+
+.contact-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.contact-icon {
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--accent);
+  display: grid;
+  place-items: center;
+  color: var(--accent-light);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.contact-item h3 {
+  font-size: 14px;
+}
+
+.contact-item p {
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* MOBILE */
+
+@media(max-width: 760px) {
+  nav {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+
+  .nav-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .hero-content,
+  .about-grid,
+  .featured-box {
+    grid-template-columns: 1fr;
+  }
+
+  .cover {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 35px;
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 15vw, 85px);
+  }
+
+  .hero-side {
+    margin-top: 10px;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+
+  .work-grid,
+  .contact-links {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-box {
+    padding: 23px;
+  }
+
+  .featured-box h3 {
+    font-size: 38px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+
+    <a href="#" class="logo">THR.</a>
+
+    <div class="nav-right">
+
+      <ul class="nav-links">
+        <li><a href="#about" data-en="About" data-bn="পরিচিতি">About</a></li>
+        <li><a href="#works" data-en="Works" data-bn="কাজসমূহ">Works</a></li>
+        <li><a href="#cinema" data-en="Cinema" data-bn="চলচ্চিত্র">Cinema</a></li>
+        <li><a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a></li>
+      </ul>
+
+      <button class="lang-btn" id="languageBtn">বাংলা</button>
+
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOMEPAGE -->
+
+<div class="hero container">
+
+  <p class="eyebrow"
+     data-en="Personal Portfolio · Dhaka, Bangladesh"
+     data-bn="ব্যক্তিগত পোর্টফোলিও · ঢাকা, বাংলাদেশ">
+    Personal Portfolio · Dhaka, Bangladesh
+  </p>
+
+  <div class="cover">
+    <img src="cover.webp" alt="Tanvir Hasan Ramim Portfolio Cover">
+  </div>
+
+  <div class="hero-content">
+
+    <div>
+
+      <h1>Tanvir Hasan<br><span>Ramim.</span></h1>
+
+      <p class="profession"
+         data-en="Writer · Journalist · Drama Writer · Mime Artist"
+         data-bn="লেখক · সাংবাদিক · নাট্যকার · মূকাভিনয়শিল্পী">
+        Writer · Journalist · Drama Writer · Mime Artist
+      </p>
+
+      <p class="hero-description"
+         data-en="Exploring human stories through writing, journalism and creative expression."
+         data-bn="লেখালেখি, সাংবাদিকতা ও সৃজনশীল প্রকাশের মধ্য দিয়ে মানুষের গল্প অনুসন্ধান করি।">
+        Exploring human stories through writing, journalism and creative expression.
+      </p>
+
+    </div>
+
+    <div class="hero-side">
+
+      <strong data-en="ABOUT MY WORK" data-bn="আমার কাজ সম্পর্কে">
+        ABOUT MY WORK
+      </strong>
+
+      <span data-en="Stories, words and visual expressions. A creative journey shaped by people and everyday life."
+            data-bn="গল্প, শব্দ ও দৃশ্যমান অভিব্যক্তি। মানুষ ও প্রতিদিনের জীবন থেকে গড়ে ওঠা এক সৃজনশীল যাত্রা।">
+        Stories, words and visual expressions. A creative journey shaped by people and everyday life.
+      </span>
+
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <div class="container">
+
+    <p class="section-label">01 / ABOUT</p>
+
+    <div class="about-grid">
+
+      <h2 class="section-title">
+        <span data-en="A life shaped" data-bn="গল্পে গড়া">A life shaped</span><br>
+        <span data-en="by stories." data-bn="এক জীবন।">by stories.</span>
+      </h2>
+
+      <div class="about-text">
+
+        <p data-en="I am Tanvir Hasan Ramim, a writer, journalist, drama writer and mime artist from Bangladesh."
+           data-bn="আমি তানভীর হাসান রামিম। বাংলাদেশের একজন লেখক, সাংবাদিক, নাট্যকার ও মূকাভিনয়শিল্পী।">
+          I am Tanvir Hasan Ramim, a writer, journalist, drama writer and mime artist from Bangladesh.
+        </p>
+
+        <p data-en="My work explores human experiences, social realities and the small details of everyday life."
+           data-bn="আমার কাজের মূল বিষয় মানুষের অভিজ্ঞতা, সামাজিক বাস্তবতা এবং প্রতিদিনের জীবনের ছোট ছোট গল্প।">
+          My work explores human experiences, social realities and the small details of everyday life.
+        </p>
+
+        <p data-en="Through literature, journalism, drama writing and performing arts, I try to understand people and express the world around me."
+           data-bn="সাহিত্য, সাংবাদিকতা, নাটক লেখা ও পরিবেশনাশিল্পের মধ্য দিয়ে মানুষকে বুঝতে এবং চারপাশের পৃথিবীকে প্রকাশ করতে চাই।">
+          Through literature, journalism, drama writing and performing arts, I try to understand people and express the world around me.
+        </p>
+
+      </div>
+    </div>
+
+    <div class="quote">
+      <span data-en="Every person carries a story worth telling."
+            data-bn="প্রতিটি মানুষের ভেতরেই গল্প থাকে, যে গল্প বলা প্রয়োজন।">
+        Every person carries a story worth telling.
+      </span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- WORK ARCHIVE -->
+
+<section id="works">
+
+  <div class="container">
+
+    <p class="section-label">02 / PORTFOLIO ARCHIVE</p>
+
+    <h2 class="section-title">
+      <span data-en="Selected" data-bn="নির্বাচিত">Selected</span>
+      <span data-en="Works." data-bn="কাজসমূহ।">Works.</span>
+    </h2>
+
+    <p class="about-text"
+       data-en="Stories, poetry, news, features, dramas, short films, mime and letters."
+       data-bn="গল্প, কবিতা, সংবাদ, ফিচার, নাটক, শর্টফিল্ম, মূকাভিনয় ও চিঠির সংগ্রহ।">
+      Stories, poetry, news, features, dramas, short films, mime and letters.
+    </p>
+
+    <div class="category-list" id="filters">
+
+      <button class="filter-btn active" data-category="all"
+        data-en="All" data-bn="সব">All</button>
+
+      <button class="filter-btn" data-category="story"
+        data-en="Stories" data-bn="গল্প">Stories</button>
+
+      <button class="filter-btn" data-category="poetry"
+        data-en="Poetry" data-bn="কবিতা">Poetry</button>
+
+      <button class="filter-btn" data-category="news"
+        data-en="News" data-bn="সংবাদ">News</button>
+
+      <button class="filter-btn" data-category="feature"
+        data-en="Features" data-bn="ফিচার">Features</button>
+
+      <button class="filter-btn" data-category="drama"
+        data-en="Drama" data-bn="নাটক">Drama</button>
+
+      <button class="filter-btn" data-category="shortfilm"
+        data-en="Short Films" data-bn="শর্টফিল্ম">Short Films</button>
+
+      <button class="filter-btn" data-category="mime"
+        data-en="Mime" data-bn="মূকাভিনয়">Mime</button>
+
+      <button class="filter-btn" data-category="letter"
+        data-en="Letters" data-bn="চিঠি">Letters</button>
+
+    </div>
+
+    <div class="work-grid" id="workGrid">
+      <div class="empty-state">Loading works...</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CINEMA -->
+
+<section id="cinema" class="featured">
+
+  <div class="container">
+
+    <p class="section-label">03 / CINEMA & DRAMA</p>
+
+    <div class="featured-box">
+
+      <h3>নীল রেইনকোট</h3>
+
+      <p data-en="Neel Raincoat is a drama written by Tanvir Hasan Ramim. Through characters, dialogue and visual narratives, it explores human stories."
+         data-bn="নীল রেইনকোট তানভীর হাসান রামিমের লেখা একটি নাটক। চরিত্র, সংলাপ ও দৃশ্যের মাধ্যমে এখানে মানুষের গল্প তুলে ধরা হয়েছে।">
+        Neel Raincoat is a drama written by Tanvir Hasan Ramim. Through characters, dialogue and visual narratives, it explores human stories.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PERFORMING ARTS -->
+
+<section id="performing-arts">
+
+  <div class="container">
+
+    <p class="section-label">04 / PERFORMING ARTS</p>
+
+    <h2 class="section-title">
+
+      <span data-en="Mime & Expression." data-bn="মূকাভিনয় ও অভিব্যক্তি।">
+        Mime & Expression.
+      </span>
+
+    </h2>
+
+    <p class="about-text"
+       data-en="Silence can also speak. Mime is an art of expressing human emotions without words."
+       data-bn="শব্দ ছাড়াও মানুষের অনুভূতি প্রকাশ করা যায়। মূকাভিনয় আমার কাছে সেই নীরব ভাষার এক শিল্পিত প্রকাশ।">
+      Silence can also speak. Mime is an art of expressing human emotions without words.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+  <div class="container">
+
+    <p class="section-label">05 / GET IN TOUCH</p>
+
+    <h2 class="section-title">
+      <span data-en="Let's talk stories." data-bn="গল্প হোক, কথা হোক।">
+        Let's talk stories.
+      </span>
+    </h2>
+
+    <p class="about-text"
+       data-en="For writing, journalism and creative collaborations."
+       data-bn="লেখালেখি, সাংবাদিকতা ও সৃজনশীল কাজের প্রয়োজনে যোগাযোগ করুন।">
+      For writing, journalism and creative collaborations.
+    </p>
+
+    <div class="contact-links">
+
+      <a class="contact-item" href="mailto:tanvirhasanramim@gmail.com">
+
+        <div class="contact-icon">✉</div>
+
+        <div>
+          <h3>Email</h3>
+          <p>tanvirhasanramim@gmail.com</p>
+        </div>
+
+      </a>
+
+      <a class="contact-item"
+         href="https://web.facebook.com/profile.php?id=61596065227837"
+         target="_blank" rel="noopener noreferrer">
+
+        <div class="contact-icon">f</div>
+
+        <div>
+          <h3>Facebook</h3>
+          <p>Connect on Facebook</p>
+        </div>
+
+      </a>
+
+      <a class="contact-item"
+         href="https://www.linkedin.com/in/tanvir-hasan-ramim-31712b244/"
+         target="_blank" rel="noopener noreferrer">
+
+        <div class="contact-icon">in</div>
+
+        <div>
+          <h3>LinkedIn</h3>
+          <p>Professional Profile</p>
+        </div>
+
+      </a>
+
+      <a class="contact-item"
+         href="https://wa.me/8801600064803"
+         target="_blank" rel="noopener noreferrer">
+
+        <div class="contact-icon">W</div>
+
+        <div>
+          <h3>WhatsApp</h3>
+          <p>Connect on WhatsApp</p>
+        </div>
+
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container footer-content">
+
+    <p>© 2026 Tanvir Hasan Ramim.</p>
+
+    <p data-en="Stories, words and expressions."
+       data-bn="গল্প, শব্দ ও অভিব্যক্তি।">
+      Stories, words and expressions.
+    </p>
+
+  </div>
+
+</footer>
+
+
+<script>
+
+/* =====================================
+   LANGUAGE SYSTEM
+===================================== */
+
+let currentLanguage = "en";
+let activeCategory = "all";
+let works = [];
+
+const languageBtn = document.getElementById("languageBtn");
+const workGrid = document.getElementById("workGrid");
+
+
+function setLanguage(language) {
+
+  currentLanguage = language;
+
+  document.documentElement.lang = language;
+
+  document.querySelectorAll("[data-en][data-bn]").forEach(element => {
+
+    element.textContent = language === "bn"
+      ? element.dataset.bn
+      : element.dataset.en;
+
+  });
+
+  languageBtn.textContent =
+    language === "en" ? "বাংলা" : "English";
+
+  renderWorks();
+
+}
+
+
+languageBtn.addEventListener("click", () => {
+
+  setLanguage(currentLanguage === "en" ? "bn" : "en");
+
+});
+
+
+/* =====================================
+   CATEGORY NAMES
+===================================== */
+
+const categoryNames = {
+
+  story: {
+    en: "Story",
+    bn: "গল্প"
+  },
+
+  poetry: {
+    en: "Poetry",
+    bn: "কবিতা"
+  },
+
+  news: {
+    en: "News",
+    bn: "সংবাদ"
+  },
+
+  feature: {
+    en: "Feature",
+    bn: "ফিচার"
+  },
+
+  drama: {
+    en: "Drama",
+    bn: "নাটক"
+  },
+
+  shortfilm: {
+    en: "Short Film",
+    bn: "শর্টফিল্ম"
+  },
+
+  mime: {
+    en: "Mime",
+    bn: "মূকাভিনয়"
+  },
+
+  letter: {
+    en: "Letter",
+    bn: "চিঠি"
+  }
+
+};
+
+
+/* =====================================
+   LOAD DATA FROM PAGES CMS
+===================================== */
+
+async function loadWorks() {
+
+  workGrid.innerHTML = `
+    <div class="empty-state">
+      ${currentLanguage === "bn"
+        ? "কাজগুলো লোড হচ্ছে..."
+        : "Loading works..."}
+    </div>
+  `;
+
+  const apiURL =
+    "https://api.github.com/repos/tanvirhasanramim2004-art/tanvirhasanramim2004-art.github.io/contents/data/works?ref=main";
+
+  try {
+
+    const response = await fetch(apiURL, {
+      headers: {
+        Accept: "application/vnd.github+json"
+      },
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not access works folder.");
+    }
+
+    const files = await response.json();
+
+    const jsonFiles = files.filter(file =>
+      file.type === "file" &&
+      file.name.toLowerCase().endsWith(".json")
+    );
+
+    const loadedWorks = await Promise.all(
+
+      jsonFiles.map(async file => {
+
+        const fileResponse = await fetch(file.download_url, {
+          cache: "no-store"
+        });
+
+        if (!fileResponse.ok) {
+          return null;
+        }
+
+        return await fileResponse.json();
+
+      })
+
+    );
+
+    works = loadedWorks.filter(work =>
+      work &&
+      work.titleBn &&
+      work.category
+    );
+
+    renderWorks();
+
+  } catch (error) {
+
+    console.error("Works loading error:", error);
+
+    workGrid.innerHTML = `
+      <div class="empty-state">
+        ${currentLanguage === "bn"
+          ? "কাজগুলো লোড করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।"
+          : "Unable to load works. Please try again later."}
+      </div>
+    `;
+
+  }
+
+}
+
+
+/* =====================================
+   DISPLAY WORKS
+===================================== */
+
+function renderWorks() {
+
+  workGrid.innerHTML = "";
+
+  const filteredWorks = works
+    .filter(work =>
+      activeCategory === "all" ||
+      work.category === activeCategory
+    )
+    .sort((a, b) =>
+      (b.date || "").localeCompare(a.date || "")
+    );
+
+
+  if (filteredWorks.length === 0) {
+
+    workGrid.innerHTML = `
+      <div class="empty-state">
+        ${currentLanguage === "bn"
+          ? "এই বিভাগে এখনো কোনো কাজ যুক্ত করা হয়নি।"
+          : "No works have been added to this category yet."}
+      </div>
+    `;
+
+    return;
+
+  }
+
+
+  filteredWorks.forEach(work => {
+
+    const title = currentLanguage === "bn"
+      ? (work.titleBn || work.titleEn || "")
+      : (work.titleEn || work.titleBn || "");
+
+    const description = currentLanguage === "bn"
+      ? (work.descBn || work.descEn || "")
+      : (work.descEn || work.descBn || "");
+
+    const category = categoryNames[work.category];
+
+    const card = document.createElement("article");
+
+    card.className = "work-card";
+
+
+    /* IMAGE */
+
+    if (work.image) {
+
+      const img = document.createElement("img");
+
+      img.src = work.image;
+      img.alt = title;
+      img.loading = "lazy";
+
+      card.appendChild(img);
+
+    }
+
+
+    /* CATEGORY */
+
+    const type = document.createElement("span");
+
+    type.className = "work-type";
+
+    type.textContent = category
+      ? category[currentLanguage]
+      : work.category;
+
+
+    /* TITLE */
+
+    const heading = document.createElement("h3");
+
+    heading.textContent = title;
+
+    card.append(type, heading);
+
+
+    /* DESCRIPTION */
+
+    if (description) {
+
+      const desc = document.createElement("p");
+
+      desc.textContent = description;
+
+      card.appendChild(desc);
+
+    }
+
+
+    /* PUBLISHER */
+
+    if (work.publisher) {
+
+      const publisher = document.createElement("p");
+
+      publisher.textContent = work.publisher;
+
+      card.appendChild(publisher);
+
+    }
+
+
+    /* DATE */
+
+    if (work.date) {
+
+      const date = document.createElement("span");
+
+      date.className = "work-date";
+
+      date.textContent = work.date;
+
+      card.appendChild(date);
+
+    }
+
+
+    /* WORK LINK */
+
+    if (work.url) {
+
+      const link = document.createElement("a");
+
+      link.className = "work-link";
+
+      link.href = work.url;
+
+      link.target = "_blank";
+
+      link.rel = "noopener noreferrer";
+
+      link.textContent = currentLanguage === "bn"
+        ? "কাজটি দেখুন ↗"
+        : "View Work ↗";
+
+      card.appendChild(link);
+
+    }
+
+
+    workGrid.appendChild(card);
+
+  });
+
+}
+
+
+/* =====================================
+   CATEGORY FILTER
+===================================== */
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+
+      btn.classList.remove("active");
+
+    });
+
+    button.classList.add("active");
+
+    activeCategory = button.dataset.category;
+
+    renderWorks();
+
+  });
+
+});
+
+
+/* =====================================
+   START WEBSITE
+===================================== */
+
+loadWorks();
+
+</script>
+
+</body>
+</html>
