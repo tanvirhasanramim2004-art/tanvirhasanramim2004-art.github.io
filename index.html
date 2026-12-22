@@ -1406,6 +1406,11 @@
             <span class="icon" data-icon="image"></span>
             <span><strong data-en="Graphic Stories" data-bn="চিত্রগল্প">চিত্রগল্প</strong><small>GRAPHIC STORIES</small></span>
           </button>
+
+          <button class="category-card" data-category="micro">
+            <span class="icon" data-icon="pen"></span>
+            <span><strong data-en="Micro Forms" data-bn="অনুকবিতা / অনুগল্প">অনুকবিতা / অনুগল্প</strong><small>MICRO POEMS &amp; FICTION</small></span>
+          </button>
         </div>
 
         <div class="archive-tools">
@@ -1594,7 +1599,8 @@
       interview: "সাক্ষাৎকার",
       mime: "মূকাভিনয়",
       letter: "চিঠি",
-      comic: "চিত্রগল্প"
+      comic: "চিত্রগল্প",
+      micro: "অনুকবিতা / অনুগল্প"
     };
 
     const categoryIcons = {
@@ -1607,7 +1613,8 @@
       interview: "mic",
       mime: "theater",
       letter: "mail",
-      comic: "image"
+      comic: "image",
+      micro: "pen"
     };
 
     let allWorks = [];
@@ -1640,7 +1647,8 @@
           interview: "Interview",
           mime: "Mime",
           letter: "Letter",
-          comic: "Graphic Stories"
+          comic: "Graphic Stories",
+          micro: "Micro Forms"
         };
         return englishNames[category] || "Other";
       }
