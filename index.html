@@ -274,6 +274,13 @@
       text-shadow: 0 8px 35px rgba(0,0,0,.6);
     }
 
+    html[lang="bn"] .hero h1 {
+      font-family: var(--bangla);
+      font-size: clamp(48px, 7vw, 88px);
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+
     .hero h1 span {
       color: var(--gold-light);
       display: block;
@@ -1185,6 +1192,15 @@
       font: 160px/1 var(--serif); color: rgba(198,166,107,.13);
     }
 
+    /* View counter */
+    .view-counter {
+      display: inline-flex; align-items: center; gap: 9px; margin-top: 24px;
+      padding: 6px 16px; border-radius: 30px; font-size: 12px; color: var(--muted);
+      border: 1px solid rgba(198,166,107,.3); background: rgba(16,17,18,.6);
+    }
+    .view-counter[hidden] { display: none; }
+    .view-counter strong { color: var(--gold-light); font-size: 14px; }
+
     @media(prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -1225,13 +1241,13 @@
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-content">
-          <div class="hero-kicker" data-en="THE ART OF STORYTELLING" data-bn="একজন নিভৃতচারী">
+          <div class="hero-kicker" data-en="A Recluse" data-bn="একজন নিভৃতচারী">
             একজন নিভৃতচারী
           </div>
 
-          <h1 class="english">
-            Tanvir Hasan
-            <span>Ramim.</span>
+          <h1 data-en="Tanvir Hasan <span>Ramim.</span>"
+              data-bn="তানভীর হাসান <span>রামিম।</span>">
+            তানভীর হাসান <span>রামিম।</span>
           </h1>
 
           <div class="hero-bangla" data-en="Writer · Storyteller · Creative Artist" data-bn="লেখক · গল্পকার · শিল্পী">
@@ -1245,13 +1261,19 @@
           </p>
 
           <div class="hero-buttons">
-            <a href="#works" class="btn btn-primary">
+            <a href="#works" class="btn btn-outline">
               <span data-en="Explore My Works" data-bn="আমার কাজগুলো দেখুন">আমার কাজগুলো দেখুন</span>
               <span>↗</span>
             </a>
             <a href="#about" class="btn btn-outline">
               <span data-en="Discover More" data-bn="আরও জানুন">আরও জানুন</span>
             </a>
+          </div>
+
+          <div class="view-counter" id="viewCounter" hidden>
+            <span class="icon" data-icon="eye"></span>
+            <span data-en="Views" data-bn="মোট ভিউ">মোট ভিউ</span>
+            <strong id="viewCount"></strong>
           </div>
         </div>
       </div>
@@ -1473,7 +1495,7 @@
 
           <div class="contact-links">
             <!-- এখানে নিজের আগের যোগাযোগের লিংকগুলো বসাবে -->
-            <a href="mailto:tanvirhasanramim@gmail.com" class="btn btn-primary">
+            <a href="mailto:tanvirhasanramim@gmail.com" class="btn btn-outline">
               <span class="icon" data-icon="mail"></span>
               <span data-en="Email Me" data-bn="ইমেইল করুন">ইমেইল করুন</span>
             </a>
@@ -1501,7 +1523,7 @@
   <!-- Footer -->
   <footer>
     <div class="container footer-inner">
-      <div class="footer-name">Tanvir Hasan Ramim</div>
+      <div class="footer-name" data-en="Tanvir Hasan Ramim" data-bn="তানভীর হাসান রামিম">তানভীর হাসান রামিম</div>
       <p>© <span id="year"></span> Tanvir Hasan Ramim. All rights reserved.</p>
       <a href="#home" class="back-top">BACK TO TOP ↑</a>
     </div>
@@ -1526,6 +1548,7 @@
       search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
       loader: '<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>',
       camera: '<path d="M14 4h-4l-2 3H4a2 2 0 0 0-2 2v10h20V9a2 2 0 0 0-2-2h-4z"/><circle cx="12" cy="13" r="3"/>',
+      eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
       linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 14c0-4 5-4 5 0v3"/>',
       phone: '<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
       facebook: '<path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1Z"/>'
@@ -1792,6 +1815,34 @@
       }
     }
 
+    /* View counter: counts once per browser tab session, only on the live site */
+    let totalViews = null;
+
+    function showViews() {
+      if (totalViews === null) return;
+      document.getElementById("viewCount").textContent =
+        totalViews.toLocaleString(currentLanguage === "bn" ? "bn-BD" : "en-US");
+      document.getElementById("viewCounter").hidden = false;
+    }
+
+    async function loadViews() {
+      let counted = false;
+      try { counted = sessionStorage.getItem("viewed") === "1"; } catch (e) {}
+      const action = location.hostname.endsWith("github.io") && !counted ? "hit" : "get";
+
+      try {
+        const response = await fetch(`https://abacus.jasoncameron.dev/${action}/${REPO_NAME}/views`, { cache: "no-store" });
+        if (!response.ok) return;
+        totalViews = (await response.json()).value;
+        if (action === "hit") {
+          try { sessionStorage.setItem("viewed", "1"); } catch (e) {}
+        }
+        showViews();
+      } catch (error) {
+        console.warn("View counter unavailable:", error);
+      }
+    }
+
     /* Category filters */
 
     document.querySelectorAll(".category-card").forEach(button => {
@@ -1831,6 +1882,7 @@
       workSearch.placeholder =
         language === "bn" ? "কাজ খুঁজুন..." : "Search works...";
 
+      showViews();
       renderWorks();
     }
 
@@ -1891,6 +1943,7 @@
       document.getElementById("home").appendChild(el);
     });
 
+    loadViews();
     loadWorks();
   </script>
 </body>
