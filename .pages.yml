@@ -8,9 +8,12 @@ content:
     label: Works Archive
     type: collection
     path: data/works
-    filename: "{year}-{month}-{day}-{primary}.json"
+    filename: "{primary}.json"
     format: json
+    create:
+      label: Add New Work
     view:
+      primary: titleBn
       fields:
         - titleBn
         - category
@@ -30,22 +33,24 @@ content:
         type: string
 
       - name: category
-        label: Category
+        label: কাজের ধরন
         type: select
         options:
           values:
-            - story
-            - news
-            - feature
-            - screenwriting
-            - mime
+            - { value: story, label: গল্প }
+            - { value: poetry, label: কবিতা }
+            - { value: news, label: সংবাদ }
+            - { value: feature, label: ফিচার }
+            - { value: drama, label: নাটক }
+            - { value: shortfilm, label: শর্টফিল্ম }
+            - { value: mime, label: মূকাভিনয় }
 
       - name: publisher
-        label: Publisher
+        label: প্রকাশক বা প্রকাশনার নাম
         type: string
 
       - name: date
-        label: Publication Date
+        label: প্রকাশের তারিখ
         type: date
 
       - name: descBn
@@ -57,10 +62,9 @@ content:
         type: text
 
       - name: url
-        label: Published Link
+        label: প্রকাশিত কাজের লিংক
         type: string
 
       - name: image
-        label: Cover Image
+        label: প্রচ্ছদ বা কাজের ছবি
         type: image
-
