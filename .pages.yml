@@ -1,1 +1,66 @@
 
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: works
+    label: Works Archive
+    type: collection
+    path: data/works
+    filename: "{year}-{month}-{day}-{primary}.json"
+    format: json
+    view:
+      fields:
+        - titleBn
+        - category
+        - publisher
+        - date
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: titleBn
+        label: বাংলা শিরোনাম
+        type: string
+        required: true
+
+      - name: titleEn
+        label: English Title
+        type: string
+
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - story
+            - news
+            - feature
+            - screenwriting
+            - mime
+
+      - name: publisher
+        label: Publisher
+        type: string
+
+      - name: date
+        label: Publication Date
+        type: date
+
+      - name: descBn
+        label: বাংলা বিবরণ
+        type: text
+
+      - name: descEn
+        label: English Description
+        type: text
+
+      - name: url
+        label: Published Link
+        type: string
+
+      - name: image
+        label: Cover Image
+        type: image
+
