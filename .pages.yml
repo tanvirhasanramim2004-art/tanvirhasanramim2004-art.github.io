@@ -44,7 +44,6 @@ content:
             - { value: drama, label: নাটক }
             - { value: shortfilm, label: শর্টফিল্ম }
             - { value: mime, label: মূকাভিনয় }
-- { value: letter, label: চিঠি }
       - name: publisher
         label: প্রকাশক বা প্রকাশনার নাম
         type: string
