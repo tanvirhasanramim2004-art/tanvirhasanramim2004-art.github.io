@@ -60,6 +60,8 @@ content:
               label: সাক্ষাৎকার
             - value: comic
               label: চিত্রগল্প
+            - value: micro
+              label: অনুকবিতা / অনুগল্প
 
       - name: publisher
         label: প্রকাশক বা প্রকাশনার নাম
