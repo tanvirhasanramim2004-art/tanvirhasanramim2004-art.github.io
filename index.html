@@ -1706,6 +1706,38 @@
       img.outerHTML = `<div class="work-image-placeholder"><span class="icon">${iconSvg(img.dataset.fallback)}</span></div>`;
     }, true);
 
+    /* GitHub API allows only a limited number of requests per hour,
+       so keep a backup list for when it refuses. */
+    async function listWorkFiles() {
+      const raw = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/data/works/`;
+      const toFiles = names => names.map(name => ({ name, download_url: raw + encodeURIComponent(name) }));
+
+      try {
+        const response = await fetch(WORKS_API, { cache: "no-store" });
+        if (!response.ok) throw new Error("GitHub API response: " + response.status);
+        const names = (await response.json())
+          .filter(file => file.type === "file" && file.name.endsWith(".json"))
+          .map(file => file.name);
+        try { localStorage.setItem("workFiles", JSON.stringify(names)); } catch (e) {}
+        return toFiles(names);
+      } catch (error) {
+        console.warn(error);
+      }
+
+      try {
+        const saved = JSON.parse(localStorage.getItem("workFiles"));
+        if (saved && saved.length) return toFiles(saved);
+      } catch (e) {}
+
+      const backup = await fetch(`https://data.jsdelivr.com/v1/packages/gh/${REPO_OWNER}/${REPO_NAME}@main?structure=flat`);
+      if (!backup.ok) throw new Error("Backup list response: " + backup.status);
+      const names = (await backup.json()).files
+        .map(file => file.name)
+        .filter(name => name.startsWith("/data/works/") && name.endsWith(".json"))
+        .map(name => name.slice("/data/works/".length));
+      return toFiles(names);
+    }
+
     async function loadWorks() {
       worksGrid.innerHTML = `
         <div class="loading-state">
@@ -1714,23 +1746,7 @@
         </div>`;
 
       try {
-        const response = await fetch(WORKS_API, {
-          cache: "no-store"
-        });
-
-        if (!response.ok) {
-          throw new Error("GitHub API response: " + response.status);
-        }
-
-        const files = await response.json();
-
-        if (!Array.isArray(files)) {
-          throw new Error("Invalid works directory response.");
-        }
-
-        const jsonFiles = files.filter(file =>
-          file.type === "file" && file.name.endsWith(".json")
-        );
+        const jsonFiles = await listWorkFiles();
 
         const results = await Promise.all(
           jsonFiles.map(async file => {
