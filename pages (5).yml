@@ -1,0 +1,130 @@
+
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: works
+    label: Works Archive
+    type: collection
+    path: data/works
+    filename: "{primary}.json"
+    format: json
+
+    create:
+      label: Add New Work
+
+    view:
+      primary: titleBn
+      fields:
+        - titleBn
+        - category
+        - publisher
+        - date
+      default:
+        sort: date
+        order: desc
+
+    fields:
+      - name: titleBn
+        label: বাংলা শিরোনাম
+        type: string
+        required: true
+
+      - name: titleEn
+        label: English Title
+        type: string
+
+      - name: category
+        label: কাজের বিভাগ
+        type: select
+        required: true
+        options:
+          values:
+            - value: story
+              label: গল্প
+            - value: poetry
+              label: কবিতা
+            - value: news
+              label: সংবাদ
+            - value: feature
+              label: ফিচার
+            - value: drama
+              label: নাটক
+            - value: shortfilm
+              label: শর্টফিল্ম
+            - value: mime
+              label: মূকাভিনয়
+            - value: letter
+              label: চিঠি
+            - value: interview
+              label: সাক্ষাৎকার
+            - value: comic
+              label: চিত্রগল্প
+            - value: micro
+              label: অনুকবিতা / অনুগল্প
+
+      - name: featured
+        label: সেরা কাজ (সবার আগে দেখাবে)
+        type: boolean
+
+      - name: publisher
+        label: প্রকাশক বা প্রকাশনার নাম
+        type: string
+
+      - name: date
+        label: প্রকাশের তারিখ
+        type: date
+
+      - name: descBn
+        label: বাংলা বিবরণ
+        type: text
+
+      - name: descEn
+        label: English Description
+        type: text
+
+      - name: url
+        label: প্রকাশিত কাজের লিংক
+        type: string
+
+      - name: image
+        label: প্রচ্ছদ বা কাজের ছবি
+        type: image
+
+  - name: photos
+    label: আলোকথা (ছবি)
+    type: collection
+    path: data/photos
+    filename: "{primary}.json"
+    format: json
+
+    create:
+      label: Add Photo
+
+    view:
+      primary: captionBn
+      fields:
+        - captionBn
+        - date
+      default:
+        sort: date
+        order: desc
+
+    fields:
+      - name: image
+        label: ছবি
+        type: image
+        required: true
+
+      - name: captionBn
+        label: বাংলা ক্যাপশন
+        type: string
+
+      - name: captionEn
+        label: English Caption
+        type: string
+
+      - name: date
+        label: তারিখ
+        type: date
