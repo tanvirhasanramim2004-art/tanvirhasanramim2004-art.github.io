@@ -1201,6 +1201,295 @@
     .view-counter[hidden] { display: none; }
     .view-counter strong { color: var(--gold-light); font-size: 14px; }
 
+    /* ===== Featured works, category blocks, theme ===== */
+    #worksGrid { display: block; }
+
+    .work-star {
+      position: absolute; right: 14px; top: 14px; z-index: 2;
+      padding: 5px 10px; border-radius: 3px;
+      background: var(--gold); color: #111;
+      font-family: var(--sans); font-size: 10px; letter-spacing: 1px;
+    }
+
+    .cat-block { margin-bottom: 56px; }
+    .cat-block:last-child { margin-bottom: 0; }
+
+    .cat-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+      padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid var(--line);
+    }
+    .cat-count {
+      display: block; font-family: var(--sans); font-size: 10px;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--gold);
+    }
+    .cat-head h3 { font-size: 26px; font-weight: 600; line-height: 1.4; }
+
+    .cat-action {
+      border: 1px solid rgba(198,166,107,.45); background: transparent;
+      color: var(--gold-light); padding: 8px 16px; border-radius: 5px;
+      font-family: var(--sans); font-size: 12px; white-space: nowrap; transition: .3s;
+    }
+    .cat-action:hover { background: var(--gold); color: #111; }
+
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    }
+
+    /* Opening a category: the block unfolds from the top, then cards rise in turn */
+    .cat-block.enter { animation: blockOpen .8s cubic-bezier(.2,.7,.2,1) backwards; }
+    .cat-block.enter .cat-head { animation: fadeDown .6s ease backwards; }
+    .cat-block.enter .work-card {
+      animation: cardIn .65s cubic-bezier(.2,.7,.2,1) backwards;
+      animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+    }
+    @keyframes blockOpen {
+      from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-14px); }
+      to   { opacity: 1; clip-path: inset(0 0 0 0);     transform: none; }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(36px) rotate(-1.2deg) scale(.96); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @media(max-width: 900px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media(max-width: 650px) {
+      .cat-grid { grid-template-columns: 1fr; }
+      .cat-head { flex-direction: column; align-items: flex-start; }
+      .cat-head h3 { font-size: 22px; }
+    }
+
+    /* Theme toggle */
+    .theme-btn {
+      width: 36px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(198,166,107,.45); background: transparent; color: var(--gold-light);
+      border-radius: 5px; transition: .3s;
+    }
+    .theme-btn:hover { background: var(--gold); color: #111; }
+    .theme-btn .icon { width: 18px; height: 18px; color: inherit; }
+    .theme-btn .icon svg { width: 100%; height: 100%; }
+
+    /* ===== LIGHT MODE: mud and clay brown ===== */
+    html[data-theme="light"] {
+      --bg: #e4d2b3;
+      --bg-soft: #d9c4a0;
+      --card: #efe2c9;
+      --card-hover: #f5ecdc;
+      --ivory: #3a2a1c;
+      --muted: #6e5a44;
+      --gold: #8b5e34;
+      --gold-light: #6e4522;
+      --line: rgba(84,58,32,.2);
+      --shadow: 0 14px 34px rgba(70,45,20,.18);
+    }
+    html[data-theme="light"] ::selection { background: #8b5e34; color: #fff; }
+    html[data-theme="light"] .navbar { background: rgba(228,210,179,.94); }
+    html[data-theme="light"] .nav-links a { color: #4a3826; }
+    html[data-theme="light"] .lang-btn,
+    html[data-theme="light"] .theme-btn { border-color: rgba(139,94,52,.55); }
+    html[data-theme="light"] .lang-btn:hover,
+    html[data-theme="light"] .theme-btn:hover { background: #8b5e34; color: #fff; }
+    html[data-theme="light"] .menu-toggle { border-color: var(--line); }
+    @media(max-width: 650px) {
+      html[data-theme="light"] .nav-links { background: #e9dac0; }
+    }
+
+    html[data-theme="light"] .hero::before {
+      background:
+        linear-gradient(90deg, rgba(228,210,179,.97) 0%, rgba(228,210,179,.88) 45%, rgba(228,210,179,.3) 100%),
+        linear-gradient(0deg, var(--bg), transparent 35%),
+        url("cover.webp") center/cover no-repeat;
+      opacity: .7;
+    }
+    html[data-theme="light"] .hero-bangla { color: #4a3826; }
+    html[data-theme="light"] .hero-text { color: #5c4a36; }
+    html[data-theme="light"] .hero .container::before { border-color: rgba(139,94,52,.3); }
+    html[data-theme="light"] .btn-outline {
+      border-color: rgba(84,58,32,.4);
+      background: rgba(255,250,240,.35);
+      color: #3a2a1c;
+    }
+    html[data-theme="light"] .btn-outline:hover { color: #6e4522; border-color: #8b5e34; }
+    html[data-theme="light"] .btn-primary { color: #2b1f14; }
+
+    html[data-theme="light"] .about-copy p { color: #5c4a36; }
+    html[data-theme="light"] .about-visual {
+      background: linear-gradient(145deg, rgba(139,94,52,.16), transparent 55%), var(--card);
+      border-color: rgba(139,94,52,.35);
+    }
+    html[data-theme="light"] .about-visual-content h3 { color: #6e4522; }
+    html[data-theme="light"] .detail-item {
+      background:
+        var(--grain),
+        linear-gradient(90deg, transparent 7px, rgba(139,94,52,.3) 7px 8px, transparent 8px),
+        linear-gradient(145deg, #f3e8d3, #e6d4b6);
+      box-shadow: 0 8px 18px rgba(70,45,20,.14);
+    }
+
+    html[data-theme="light"] .archive-section {
+      background: linear-gradient(180deg, #dcc8a6, #e4d2b3);
+      border-color: var(--line);
+    }
+    html[data-theme="light"] .category-card,
+    html[data-theme="light"] .category-card:hover,
+    html[data-theme="light"] .category-card.active {
+      background-image: var(--grain), linear-gradient(145deg, #f3e8d3, #e6d4b6);
+    }
+    html[data-theme="light"] .category-card:hover,
+    html[data-theme="light"] .category-card.active {
+      background-image: var(--grain), linear-gradient(145deg, #ecdcbc, #dcc7a3);
+      border-color: rgba(139,94,52,.6);
+    }
+    html[data-theme="light"] .category-card .icon { border-color: rgba(139,94,52,.45); }
+    html[data-theme="light"] .category-card small { color: #7a654d; }
+    html[data-theme="light"] .search-box { background: #f3e8d3; }
+    html[data-theme="light"] .search-box input::placeholder { color: #8a7258; }
+    html[data-theme="light"] .archive-count { color: #6e5a44; }
+
+    html[data-theme="light"] .cat-head { border-color: rgba(84,58,32,.22); }
+    html[data-theme="light"] .cat-action { border-color: rgba(139,94,52,.5); color: #6e4522; }
+    html[data-theme="light"] .cat-action:hover { background: #8b5e34; color: #fff; }
+
+    html[data-theme="light"] .work-card {
+      background: linear-gradient(145deg, #f3e8d3, #e8d8bc);
+      border-color: rgba(84,58,32,.2);
+      box-shadow: 0 10px 22px rgba(70,45,20,.16);
+    }
+    html[data-theme="light"] .work-card:hover {
+      border-color: rgba(139,94,52,.6);
+      box-shadow: 0 20px 36px rgba(70,45,20,.24);
+    }
+    html[data-theme="light"] .work-image { background: #dccaa9; }
+    html[data-theme="light"] .work-category { background: rgba(243,232,211,.94); color: #6e4522; }
+    html[data-theme="light"] .work-info p { color: #6e5a44; }
+    html[data-theme="light"] .work-meta { color: #7a654d; }
+    html[data-theme="light"] .work-link { color: #6e4522; }
+    html[data-theme="light"] .empty-state, html[data-theme="light"] .loading-state {
+      border-color: rgba(139,94,52,.4); color: #6e5a44;
+    }
+
+    html[data-theme="light"] .cinema-card {
+      background:
+        linear-gradient(90deg, rgba(236,224,200,.97), rgba(236,224,200,.78), rgba(236,224,200,.4)),
+        radial-gradient(circle at 80% 40%, rgba(139,94,52,.16), transparent 35%),
+        #e9dac0;
+      border-color: rgba(139,94,52,.35);
+    }
+    html[data-theme="light"] .cinema-card::after { color: rgba(80,55,30,.07); }
+    html[data-theme="light"] .cinema-content p { color: #5c4a36; }
+    html[data-theme="light"] .cinema-content h2 a:hover { color: #8b5e34; }
+
+    html[data-theme="light"] .arts-card {
+      background: linear-gradient(145deg, #f3e8d3, #e8d8bc);
+      border-color: rgba(84,58,32,.2);
+    }
+    html[data-theme="light"] .arts-card p { color: #6e5a44; }
+    html[data-theme="light"] .arts-card::after { color: rgba(139,94,52,.14); }
+
+    html[data-theme="light"] .contact-section {
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(139,94,52,.14), transparent 55%),
+        #dcc8a6;
+    }
+    html[data-theme="light"] .contact-box {
+      background: rgba(255,250,240,.4);
+      border-color: rgba(139,94,52,.35);
+    }
+    html[data-theme="light"] .contact-box p { color: #6e5a44; }
+
+    html[data-theme="light"] footer { background: #d6c19b; border-color: var(--line); }
+    html[data-theme="light"] .footer-inner p { color: #5c4a36; }
+    html[data-theme="light"] .back-top { color: #6e4522; }
+    html[data-theme="light"] .view-counter { background: rgba(243,232,211,.7); }
+    html[data-theme="light"] .float-letter { color: #8b5e34; }
+
+    /* ===== আলোকথা: photo gallery ===== */
+    .gallery-trigger { cursor: pointer; }
+    .gallery-hint {
+      display: inline-block; margin-top: 14px; color: var(--gold-light);
+      font-family: var(--sans); font-size: 12px; letter-spacing: 1px; transition: .3s;
+    }
+    .gallery-trigger:hover .gallery-hint { letter-spacing: 2px; }
+
+    .gallery {
+      position: fixed; inset: 0; z-index: 2000; display: none;
+      background: rgba(12,11,10,.97); overflow-y: auto;
+    }
+    .gallery.open { display: block; animation: galFade .6s ease backwards; }
+    .gallery-inner { width: min(1160px, 92%); margin: 0 auto; padding: 60px 0 90px; }
+    .gallery-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+      padding-bottom: 18px; margin-bottom: 30px; border-bottom: 1px solid var(--line);
+    }
+    .gallery-head h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 600; color: var(--gold-light); line-height: 1.2; }
+    .gallery-close {
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(198,166,107,.5);
+      background: transparent; color: var(--gold-light); font-size: 16px; transition: .3s;
+    }
+    .gallery-close:hover { background: var(--gold); color: #111; transform: rotate(90deg); }
+
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px;
+    }
+    .gal-item {
+      position: relative; padding: 0; border: 1px solid var(--line); border-radius: 6px;
+      overflow: hidden; background: #1b1d1e; aspect-ratio: 4 / 5;
+      animation: galItem .7s cubic-bezier(.2,.7,.2,1) backwards;
+      animation-delay: calc(var(--i, 0) * 70ms + 150ms);
+    }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; display: block; }
+    .gal-item:hover img { transform: scale(1.07); }
+    .gal-item::after {
+      content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(198,166,107,.0);
+      transition: box-shadow .4s; pointer-events: none;
+    }
+    .gal-item:hover::after { box-shadow: inset 0 0 0 2px rgba(198,166,107,.6); }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 2100; display: none;
+      align-items: center; justify-content: center; gap: 18px; padding: 20px;
+      background: rgba(0,0,0,.94);
+    }
+    .lightbox.open { display: flex; animation: galFade .35s ease backwards; }
+    .lb-figure { max-width: 90vw; text-align: center; }
+    .lb-figure img {
+      max-width: 90vw; max-height: 78vh; object-fit: contain; border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    }
+    .lb-figure img.zoom { animation: lbZoom .55s cubic-bezier(.2,.7,.2,1) backwards; }
+    .lb-figure figcaption { margin-top: 14px; color: var(--muted); font-size: 13px; min-height: 1.6em; }
+    .lb-btn {
+      width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(198,166,107,.45);
+      background: rgba(16,17,18,.6); color: var(--gold-light); font-size: 24px; line-height: 1; transition: .3s; flex-shrink: 0;
+    }
+    .lb-btn:hover { background: var(--gold); color: #111; }
+    .lb-close { position: absolute; top: 18px; right: 18px; }
+    .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); }
+    .lb-prev { left: 18px; }
+    .lb-next { right: 18px; }
+
+    @keyframes galFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes galItem { from { opacity: 0; transform: translateY(30px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes lbZoom { from { opacity: 0; transform: scale(.92) translateY(10px); } to { opacity: 1; transform: none; } }
+
+    html[data-theme="light"] .gallery { background: rgba(236,224,200,.98); }
+    html[data-theme="light"] .gallery-head h2 { color: #6e4522; }
+    html[data-theme="light"] .gallery-close { color: #6e4522; border-color: rgba(139,94,52,.5); }
+    html[data-theme="light"] .gal-item { background: #dccaa9; }
+    html[data-theme="light"] .gallery-hint { color: #6e4522; }
+
+    @media(max-width: 650px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .lb-prev, .lb-next { top: auto; bottom: 20px; transform: none; }
+      .lb-prev { left: 30%; }
+      .lb-next { right: 30%; }
+    }
+
     @media(prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -1228,6 +1517,7 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" aria-label="Theme" data-icon="sun"></button>
         <button class="lang-btn" id="languageToggle">EN</button>
         <button class="menu-toggle" id="menuToggle" aria-label="Menu">
           <span class="icon" id="menuIcon"></span>
@@ -1482,13 +1772,14 @@
             </p>
           </article>
 
-          <article class="arts-card reveal">
+          <article class="arts-card reveal gallery-trigger" id="alokotha" role="button" tabindex="0">
             <span class="icon" data-icon="camera"></span>
-            <h3 data-en="Visual Storytelling" data-bn="দৃশ্যনির্ভর গল্প">দৃশ্যনির্ভর গল্প</h3>
-            <p data-en="Finding narratives through images, cinema, photography and creative visual communication."
-               data-bn="ছবি, সিনেমা, ফটোগ্রাফি ও সৃজনশীল দৃশ্যযোগাযোগের গল্প।">
-              ছবি, সিনেমা, ফটোগ্রাফি ও সৃজনশীল দৃশ্যযোগাযোগের গল্প।
+            <h3 data-en="Alokotha" data-bn="আলোকথা">আলোকথা</h3>
+            <p data-en="Some moments fade even as they are leaving; I gently fold them into the light."
+               data-bn="যে মুহূর্তটা ফিরবে না জেনেও বিদায় নিচ্ছিল, তাকেই আমি আলতো করে আলোর ভাঁজে তুলে রাখি।">
+              যে মুহূর্তটা ফিরবে না জেনেও বিদায় নিচ্ছিল, তাকেই আমি আলতো করে আলোর ভাঁজে তুলে রাখি।
             </p>
+            <span class="gallery-hint" data-en="View the photographs →" data-bn="ছবিগুলো দেখুন →">ছবিগুলো দেখুন →</span>
           </article>
         </div>
       </div>
@@ -1535,6 +1826,30 @@
     </section>
   </main>
 
+  <!-- Photo gallery: আলোকথা -->
+  <div class="gallery" id="gallery" aria-hidden="true">
+    <div class="gallery-inner">
+      <div class="gallery-head">
+        <div>
+          <span class="cat-count" data-en="PHOTOGRAPHY ARCHIVE" data-bn="ফটোগ্রাফি আর্কাইভ">ফটোগ্রাফি আর্কাইভ</span>
+          <h2 data-en="Alokotha" data-bn="আলোকথা">আলোকথা</h2>
+        </div>
+        <button class="gallery-close" id="galleryClose" aria-label="Close">✕</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+      <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+      <figure class="lb-figure">
+        <img id="lbImg" alt="">
+        <figcaption id="lbCap"></figcaption>
+      </figure>
+      <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+      <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer>
     <div class="container footer-inner">
@@ -1565,6 +1880,8 @@
       camera: '<path d="M14 4h-4l-2 3H4a2 2 0 0 0-2 2v10h20V9a2 2 0 0 0-2-2h-4z"/><circle cx="12" cy="13" r="3"/>',
       mic: '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
       image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
       eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
       linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 14c0-4 5-4 5 0v3"/>',
       phone: '<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
@@ -1666,87 +1983,157 @@
       );
     }
 
-    function renderWorks() {
+    function sortWorks(list) {
+      return [...list].sort((a, b) =>
+        (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
+        new Date(b.date || 0) - new Date(a.date || 0));
+    }
+
+    function cardHTML(work, index) {
+      const title = currentLanguage === "en"
+        ? (work.titleEn || work.titleBn)
+        : work.titleBn;
+
+      const description = currentLanguage === "en"
+        ? (work.descEn || work.descBn)
+        : (work.descBn || work.descEn);
+
+      const category = getCategoryName(work.category);
+      const image = work.image
+        ? `<img src="${escapeHTML(work.image)}" alt="${escapeHTML(title)}" loading="lazy" data-fallback="${categoryIcons[work.category] || 'book'}">`
+        : `<div class="work-image-placeholder">${iconSvg(categoryIcons[work.category] || "book")}</div>`;
+
+      const publisher = work.publisher ? escapeHTML(work.publisher) : "";
+      const date = formatDate(work.date);
+      const star = work.featured
+        ? `<span class="work-star">${currentLanguage === "bn" ? "সেরা" : "Top pick"}</span>`
+        : "";
+
+      return `
+        <article class="work-card" style="--i:${index}">
+          <div class="work-image">
+            ${image}
+            <span class="work-category">${escapeHTML(category)}</span>
+            ${star}
+          </div>
+
+          <div class="work-info">
+            <h3>${escapeHTML(title || "Untitled")}</h3>
+
+            ${description ? `<p>${escapeHTML(description)}</p>` : ""}
+
+            <div class="work-meta">
+              ${publisher}${publisher && date ? " · " : ""}${escapeHTML(date)}
+            </div>
+
+            ${work.url
+              ? `<a class="work-link" href="${escapeHTML(work.url)}" target="_blank" rel="noopener">
+                  ${currentLanguage === "bn" ? "কাজটি পড়ুন / দেখুন" : "Read / View Work"} ↗
+                </a>`
+              : ""}
+          </div>
+        </article>`;
+    }
+
+    function blockHTML(cat, list, expanded, animate) {
+      const total = list.length;
+      const shown = expanded ? list : list.slice(0, 3);
+      const countText = currentLanguage === "bn"
+        ? `${total.toLocaleString("bn-BD")}টি কাজ`
+        : `${total} works`;
+
+      let action = "";
+      if (expanded) {
+        action = `<button class="cat-action" data-show-all>${currentLanguage === "bn" ? "সব বিভাগে ফিরুন ↑" : "Back to all ↑"}</button>`;
+      } else if (total > 3) {
+        action = `<button class="cat-action" data-open="${escapeHTML(cat)}">${currentLanguage === "bn"
+          ? `সবগুলো দেখুন (${total.toLocaleString("bn-BD")}) →`
+          : `View all (${total}) →`}</button>`;
+      }
+
+      return `
+        <section class="cat-block${animate ? " enter" : ""}">
+          <div class="cat-head">
+            <div>
+              <span class="cat-count">${countText}</span>
+              <h3>${escapeHTML(getCategoryName(cat))}</h3>
+            </div>
+            ${action}
+          </div>
+          <div class="cat-grid">${shown.map(cardHTML).join("")}</div>
+        </section>`;
+    }
+
+    function renderWorks(shouldScroll = false) {
       const searchTerm = workSearch.value.trim().toLowerCase();
+      const searching = searchTerm !== "";
 
-      const filtered = allWorks.filter(work => {
-        const categoryMatch =
-          activeCategory === "all" || work.category === activeCategory;
-
-        const searchableText = [
+      const matches = allWorks.filter(work => {
+        const text = [
           work.titleBn,
           work.titleEn,
           work.descBn,
           work.descEn,
           work.publisher
         ].join(" ").toLowerCase();
+        return text.includes(searchTerm);
+      });
 
-        return categoryMatch && searchableText.includes(searchTerm);
+      const extraCategories = [...new Set(
+        allWorks.map(work => work.category).filter(cat => cat && !categoryNames[cat])
+      )];
+      const allCategories = [...Object.keys(categoryNames), ...extraCategories];
+
+      const scoped = activeCategory !== "all";
+      const visibleCategories = scoped ? [activeCategory] : allCategories;
+      const expanded = scoped || searching;
+      const animate = scoped && !searching;
+
+      let html = "";
+      let count = 0;
+
+      visibleCategories.forEach(cat => {
+        const list = sortWorks(matches.filter(work => work.category === cat));
+        if (!list.length) return;
+        count += list.length;
+        html += blockHTML(cat, list, expanded, animate);
       });
 
       archiveCount.textContent =
         currentLanguage === "bn"
-          ? `মোট ${filtered.length.toLocaleString("bn-BD")}টি কাজ`
-          : `${filtered.length} works found`;
+          ? `মোট ${count.toLocaleString("bn-BD")}টি কাজ`
+          : `${count} works found`;
 
-      if (!filtered.length) {
+      if (!html) {
         worksGrid.innerHTML = `
           <div class="empty-state">
             <span class="icon">${iconSvg("book")}</span>
             <p>${currentLanguage === "bn"
-              ? "এই বিভাগে এখনো কোনো কাজ পাওয়া যায়নি।"
+              ? "এই বিভাগে এখনো কোনো কাজ পাওয়া যায়নি।"
               : "No works found in this category."}</p>
           </div>`;
         return;
       }
 
-      worksGrid.innerHTML = filtered.map(work => {
-        const title = currentLanguage === "en"
-          ? (work.titleEn || work.titleBn)
-          : work.titleBn;
+      worksGrid.innerHTML = html;
 
-        const description = currentLanguage === "en"
-          ? (work.descEn || work.descBn)
-          : (work.descBn || work.descEn);
-
-        const category = getCategoryName(work.category);
-        const image = work.image
-          ? `<img src="${escapeHTML(work.image)}" alt="${escapeHTML(title)}" loading="lazy" data-fallback="${categoryIcons[work.category] || 'book'}">`
-          : `<div class="work-image-placeholder">${iconSvg(categoryIcons[work.category] || "book")}</div>`;
-
-        const publisher = work.publisher
-          ? escapeHTML(work.publisher)
-          : "";
-
-        const date = formatDate(work.date);
-
-        return `
-          <article class="work-card">
-            <div class="work-image">
-              ${image}
-              <span class="work-category">${escapeHTML(category)}</span>
-            </div>
-
-            <div class="work-info">
-              <h3>${escapeHTML(title || "Untitled")}</h3>
-
-              ${description
-                ? `<p>${escapeHTML(description)}</p>`
-                : ""}
-
-              <div class="work-meta">
-                ${publisher}${publisher && date ? " · " : ""}${escapeHTML(date)}
-              </div>
-
-              ${work.url
-                ? `<a class="work-link" href="${escapeHTML(work.url)}" target="_blank" rel="noopener">
-                    ${currentLanguage === "bn" ? "কাজটি পড়ুন / দেখুন" : "Read / View Work"} ↗
-                  </a>`
-                : ""}
-            </div>
-          </article>`;
-      }).join("");
+      if (shouldScroll) {
+        worksGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
+
+    /* Buttons inside the archive: open a category or go back to overview */
+    worksGrid.addEventListener("click", event => {
+      const open = event.target.closest("[data-open]");
+      if (open) {
+        document.querySelector(`.category-card[data-category="${open.dataset.open}"]`)?.click();
+        return;
+      }
+      if (event.target.closest("[data-show-all]")) {
+        workSearch.value = "";
+        document.querySelector('.category-card[data-category="all"]').click();
+      }
+    });
 
     /* Show an icon if a work image fails to load */
     worksGrid.addEventListener("error", event => {
@@ -1755,38 +2142,8 @@
       img.outerHTML = `<div class="work-image-placeholder"><span class="icon">${iconSvg(img.dataset.fallback)}</span></div>`;
     }, true);
 
-    /* GitHub API allows only a limited number of requests per hour,
-       so keep a backup list for when it refuses. */
-    async function listWorkFiles() {
-      const raw = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/data/works/`;
-      const toFiles = names => names.map(name => ({ name, download_url: raw + encodeURIComponent(name) }));
-
-      try {
-        const response = await fetch(WORKS_API, { cache: "no-store" });
-        if (!response.ok) throw new Error("GitHub API response: " + response.status);
-        const names = (await response.json())
-          .filter(file => file.type === "file" && file.name.endsWith(".json"))
-          .map(file => file.name);
-        try { localStorage.setItem("workFiles", JSON.stringify(names)); } catch (e) {}
-        return toFiles(names);
-      } catch (error) {
-        console.warn(error);
-      }
-
-      try {
-        const saved = JSON.parse(localStorage.getItem("workFiles"));
-        if (saved && saved.length) return toFiles(saved);
-      } catch (e) {}
-
-      const backup = await fetch(`https://data.jsdelivr.com/v1/packages/gh/${REPO_OWNER}/${REPO_NAME}@main?structure=flat`);
-      if (!backup.ok) throw new Error("Backup list response: " + backup.status);
-      const names = (await backup.json()).files
-        .map(file => file.name)
-        .filter(name => name.startsWith("/data/works/") && name.endsWith(".json"))
-        .map(name => name.slice("/data/works/".length));
-      return toFiles(names);
-    }
-
+    /* One prebuilt file lists every work. It is rebuilt automatically
+       whenever a work is added, so the site never hits API limits. */
     async function loadWorks() {
       worksGrid.innerHTML = `
         <div class="loading-state">
@@ -1795,36 +2152,10 @@
         </div>`;
 
       try {
-        const jsonFiles = await listWorkFiles();
-
-        const results = await Promise.all(
-          jsonFiles.map(async file => {
-            try {
-              const fileResponse = await fetch(file.download_url, {
-                cache: "no-store"
-              });
-
-              if (!fileResponse.ok) return null;
-
-              const work = await fileResponse.json();
-
-              return {
-                ...work,
-                _filename: file.name
-              };
-            } catch (error) {
-              console.warn("Could not load work:", file.name, error);
-              return null;
-            }
-          })
-        );
-
-        allWorks = results
-          .filter(work => work && work.titleBn)
-          .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
-
+        const response = await fetch(`data/works-index.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error("Works index response: " + response.status);
+        allWorks = (await response.json()).filter(work => work && work.titleBn);
         renderWorks();
-
       } catch (error) {
         console.error("Works archive error:", error);
 
@@ -1840,6 +2171,115 @@
           currentLanguage === "bn" ? "সংযোগ সমস্যা" : "Connection issue";
       }
     }
+
+    /* -----------------------------
+       আলোকথা: photo gallery
+    ----------------------------- */
+
+    const galleryEl = document.getElementById("gallery");
+    const lightboxEl = document.getElementById("lightbox");
+    let photos = [];
+    let photoIndex = 0;
+
+    async function loadPhotos() {
+      try {
+        const response = await fetch(`data/photos-index.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error("Photos index response: " + response.status);
+        photos = (await response.json()).filter(photo => photo && photo.image);
+      } catch (error) {
+        console.warn("Photos unavailable:", error);
+        photos = [];
+      }
+    }
+
+    function photoCaption(photo) {
+      return currentLanguage === "en"
+        ? (photo.captionEn || photo.captionBn || "")
+        : (photo.captionBn || photo.captionEn || "");
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      if (!photos.length) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1">
+            <p>${currentLanguage === "bn" ? "এখনো কোনো ছবি যুক্ত হয়নি।" : "No photographs added yet."}</p>
+          </div>`;
+        return;
+      }
+      grid.innerHTML = photos.map((photo, i) => `
+        <button class="gal-item" style="--i:${i}" data-index="${i}" aria-label="${escapeHTML(photoCaption(photo))}">
+          <img src="${escapeHTML(photo.image)}" alt="${escapeHTML(photoCaption(photo))}" loading="lazy">
+        </button>`).join("");
+    }
+
+    function openGallery() {
+      renderGallery();
+      galleryEl.classList.add("open");
+      galleryEl.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeGallery() {
+      lightboxEl.classList.remove("open");
+      galleryEl.classList.remove("open");
+      galleryEl.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function showPhoto(index) {
+      photoIndex = (index + photos.length) % photos.length;
+      const photo = photos[photoIndex];
+      const img = document.getElementById("lbImg");
+      img.src = photo.image;
+      img.alt = photoCaption(photo);
+      document.getElementById("lbCap").textContent = photoCaption(photo);
+      img.classList.remove("zoom");
+      void img.offsetWidth;
+      img.classList.add("zoom");
+    }
+
+    function openPhoto(index) {
+      showPhoto(index);
+      lightboxEl.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove("open");
+    }
+
+    const alokotha = document.getElementById("alokotha");
+    alokotha.addEventListener("click", openGallery);
+    alokotha.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openGallery();
+      }
+    });
+
+    document.getElementById("galleryGrid").addEventListener("click", event => {
+      const item = event.target.closest(".gal-item");
+      if (item) openPhoto(Number(item.dataset.index));
+    });
+
+    document.getElementById("galleryClose").addEventListener("click", closeGallery);
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => showPhoto(photoIndex - 1));
+    document.getElementById("lbNext").addEventListener("click", () => showPhoto(photoIndex + 1));
+    lightboxEl.addEventListener("click", event => {
+      if (event.target === lightboxEl) closeLightbox();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (!galleryEl.classList.contains("open")) return;
+      if (lightboxEl.classList.contains("open")) {
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowLeft") showPhoto(photoIndex - 1);
+        if (event.key === "ArrowRight") showPhoto(photoIndex + 1);
+      } else if (event.key === "Escape") {
+        closeGallery();
+      }
+    });
 
     /* View counter: counts once per browser tab session, only on the live site */
     let totalViews = null;
@@ -1879,11 +2319,11 @@
 
         button.classList.add("active");
         activeCategory = button.dataset.category;
-        renderWorks();
+        renderWorks(true);
       });
     });
 
-    workSearch.addEventListener("input", renderWorks);
+    workSearch.addEventListener("input", () => renderWorks());
 
     /* -----------------------------
        LANGUAGE SWITCHER
@@ -1910,6 +2350,7 @@
 
       showViews();
       renderWorks();
+      if (galleryEl.classList.contains("open")) renderGallery();
     }
 
     languageToggle.addEventListener("click", () => {
@@ -1969,8 +2410,30 @@
       document.getElementById("home").appendChild(el);
     });
 
+    /* -----------------------------
+       THEME (dark / light)
+    ----------------------------- */
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeToggle.innerHTML = iconSvg(theme === "light" ? "moon" : "sun");
+      themeToggle.setAttribute("aria-label", theme === "light" ? "Dark mode" : "Light mode");
+      try { localStorage.setItem("theme", theme); } catch (e) {}
+    }
+
+    themeToggle.addEventListener("click", () => {
+      applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+    });
+
+    let savedTheme = "dark";
+    try { savedTheme = localStorage.getItem("theme") || "dark"; } catch (e) {}
+    applyTheme(savedTheme);
+
     loadViews();
     loadWorks();
+    loadPhotos();
   </script>
 </body>
 </html>
