@@ -1,0 +1,50 @@
+name: Build indexes
+
+on:
+  push:
+    paths:
+      - "data/works/**"
+      - "data/photos/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build data/works-index.json and data/photos-index.json
+        run: |
+          python3 - <<'PY'
+          import json, glob, os
+
+          def load(pattern, keep):
+              items = []
+              for f in sorted(glob.glob(pattern)):
+                  with open(f, encoding="utf-8") as fh:
+                      item = json.load(fh)
+                  if keep(item):
+                      item["_filename"] = os.path.basename(f)
+                      items.append(item)
+              items.sort(key=lambda i: i.get("date") or "", reverse=True)
+              return items
+
+          works = load("data/works/*.json", lambda w: w.get("titleBn"))
+          photos = load("data/photos/*.json", lambda p: p.get("image"))
+
+          with open("data/works-index.json", "w", encoding="utf-8") as out:
+              json.dump(works, out, ensure_ascii=False, indent=1)
+          with open("data/photos-index.json", "w", encoding="utf-8") as out:
+              json.dump(photos, out, ensure_ascii=False, indent=1)
+          print(len(works), "works,", len(photos), "photos")
+          PY
+
+      - name: Commit indexes
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add data/works-index.json data/photos-index.json
+          git diff --cached --quiet || (git commit -m "Update indexes" && git push)
