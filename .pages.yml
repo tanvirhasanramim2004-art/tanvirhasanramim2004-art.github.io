@@ -1,3 +1,4 @@
+
 media:
   input: uploads
   output: /uploads
@@ -63,6 +64,10 @@ content:
             - value: micro
               label: অনুকবিতা / অনুগল্প
 
+      - name: featured
+        label: সেরা কাজ (সবার আগে দেখাবে)
+        type: boolean
+
       - name: publisher
         label: প্রকাশক বা প্রকাশনার নাম
         type: string
@@ -86,3 +91,40 @@ content:
       - name: image
         label: প্রচ্ছদ বা কাজের ছবি
         type: image
+
+  - name: photos
+    label: আলোকথা (ছবি)
+    type: collection
+    path: data/photos
+    filename: "{primary}.json"
+    format: json
+
+    create:
+      label: Add Photo
+
+    view:
+      primary: captionBn
+      fields:
+        - captionBn
+        - date
+      default:
+        sort: date
+        order: desc
+
+    fields:
+      - name: image
+        label: ছবি
+        type: image
+        required: true
+
+      - name: captionBn
+        label: বাংলা ক্যাপশন
+        type: string
+
+      - name: captionEn
+        label: English Caption
+        type: string
+
+      - name: date
+        label: তারিখ
+        type: date
