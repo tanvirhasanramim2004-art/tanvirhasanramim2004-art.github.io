@@ -13,6 +13,19 @@
   "_filename": "শ্রাবণ-মেঘের-জল.json"
  },
  {
+  "titleBn": "একসময় রাত জেগে যাত্রা দেখত মানুষ, এখন কেন হারিয়ে যাচ্ছে এই শিল্প",
+  "titleEn": "Once, People Stayed Awake All Night to Watch Jatra. Why Is This Traditional Art Form Slowly Disappearing?",
+  "category": "feature",
+  "featured": true,
+  "publisher": "প্রথম আলো বন্ধুসভা",
+  "date": "2026-07-24",
+  "descBn": "শীতের গভীর রাত। কুয়াশা নেমে এসেছে মাঠজুড়ে। বাঁশ আর টিনের প্যান্ডেলের ভেতরে জ্বলছে লাল-নীল আলো। হঠাৎ কাঁসার ঘণ্টা—তারপরই অভিনেতার মঞ্চে প্রবেশ, উচ্চকণ্ঠে সংলাপ ছুড়ে দেন চারদিকে। মুহূর্তেই নীরবতা ভেঙে হাততালিতে ভরে ওঠে চারপাশ। এটি কেবল একটি নাট্যপ্রদর্শনী নয়, বরং বাঙালির লোকজ জীবনের এক জীবন্ত প্রতিচ্ছবি—যাত্রাপালা।",
+  "descEn": "A winter night. Deep into the night, a blanket of fog settles over the open fields. Inside a makeshift pavilion of bamboo and tin, red and blue lights glow. Suddenly, the sound of a brass bell rings out, followed by an actor stepping onto the stage, delivering powerful dialogues in a commanding voice. In an instant, the silence breaks into thunderous applause. This is more than just a theatrical performance; it is a living reflection of Bengali folk life—Jatra Pala, a traditional form of Bengali folk theatre.",
+  "url": "https://www.bondhushava.com/feature/mq8fmt5hm9",
+  "image": "/uploads/prothomalo-bangla_2025-10-11_6x3xnufv_২২.avif",
+  "_filename": "একসময়-রাত-জেগে-যাত্রা-দেখত-মানুষ-এখন-কেন-হারিয়ে-যাচ্ছে-এই-শিল্প.json"
+ },
+ {
   "titleBn": "সৌন্দর্য সৃষ্টিতেই শিল্পের সার্থকতা",
   "titleEn": "সৌন্দর্য সৃষ্টিতেই শিল্পের সার্থকতা",
   "category": "news",
@@ -198,6 +211,19 @@
   "url": "https://www.bondhushava.com/writings/4hcmawes0i",
   "image": "/uploads/prothomalo-bangla_2024-07_1a2bb9fe-53e6-4d11-ae4e-18821081477b_তানভীর হাসান.avif",
   "_filename": "তোমার-কাছে-ফিরব-না.json"
+ },
+ {
+  "titleBn": "তুমি ছাইড়্যা যাওনের পর",
+  "titleEn": "তুমি ছাইড়্যা যাওনের পর",
+  "category": "poetry",
+  "featured": false,
+  "publisher": "প্রথম আলো বন্ধুসভা",
+  "date": "2024-06-05",
+  "descBn": "আচ্ছা তুমি কইবার পারবা, মানুষ ভালোবাসলে মরা কান্দন কান্দে ক্যান?",
+  "descEn": "আচ্ছা তুমি কইবার পারবা, মানুষ ভালোবাসলে মরা কান্দন কান্দে ক্যান?",
+  "url": "https://www.bondhushava.com/writings/u0ywyowai2",
+  "image": "/uploads/prothomalo-bangla_2022-08_1ad4cedf-7bfc-4c52-b74a-6c14535c1c9a_c431fa122dea0ce467d2de38c6720bdc_5f347e16c7230.avif",
+  "_filename": "তুমি-ছাইড়্যা-যাওনের-পর.json"
  },
  {
   "titleBn": "আমার বয়স কুড়ি",
