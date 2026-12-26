@@ -1535,9 +1535,9 @@
             একজন নিভৃতচারী
           </div>
 
-          <h1 data-en="Tanvir Hasan <span>Ramim</span>"
-              data-bn="তানভীর হাসান <span>রামিম</span>">
-            তানভীর হাসান <span>রামিম</span>
+          <h1 data-en="Tanvir Hasan <span>Ramim.</span>"
+              data-bn="তানভীর হাসান <span>রামিম।</span>">
+            তানভীর হাসান <span>রামিম।</span>
           </h1>
 
           <div class="hero-bangla" data-en="Writer · Storyteller · Creative Artist" data-bn="লেখক · গল্পকার · শিল্পী">
@@ -1708,7 +1708,7 @@
 
           <label class="search-box">
             <span class="icon" data-icon="search"></span>
-            <input type="search" id="workSearch"
+            <input type="search" id="workSearch" autocomplete="off"
               placeholder="কাজ খুঁজুন..."
               aria-label="Search works">
           </label>
@@ -2171,29 +2171,60 @@
     }
 
     async function fetchJson(url) {
-      for (let attempt = 0; attempt < 2; attempt++) {
+      for (let attempt = 0; attempt < 4; attempt++) {
         try {
           const response = await fetch(url, { cache: "no-store" });
           if (response.ok) return await response.json();
-        } catch (error) { /* try again */ }
-        await new Promise(resolve => setTimeout(resolve, 300));
+        } catch (error) { /* network hiccup, try again */ }
+        await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
       }
       return null;
     }
 
+    async function loadOne(dir, name) {
+      const file = encodeURIComponent(name);
+      const item = await fetchJson(RAW_BASE + `${dir}/${file}`)
+        || await fetchJson(CDN_BASE + `${dir}/${file}`);
+      if (item) item._filename = name;
+      return item;
+    }
+
     async function loadFolder(dir) {
       const names = await listJsonFiles(dir);
-      const items = await Promise.all(names.map(async name => {
-        const file = encodeURIComponent(name);
-        const item = await fetchJson(RAW_BASE + `${dir}/${file}`)
-          || await fetchJson(CDN_BASE + `${dir}/${file}`);
-        if (item) item._filename = name;
-        return item;
-      }));
-      return items.filter(Boolean);
+      const results = new Map();
+
+      // First pass, a few files at a time so a slow phone network is not overloaded.
+      for (let i = 0; i < names.length; i += 4) {
+        const batch = names.slice(i, i + 4);
+        const items = await Promise.all(batch.map(name => loadOne(dir, name)));
+        batch.forEach((name, j) => results.set(name, items[j]));
+      }
+
+      // Second pass: retry anything that failed, after a short pause.
+      const missing = names.filter(name => !results.get(name));
+      if (missing.length) {
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        for (const name of missing) {
+          results.set(name, await loadOne(dir, name));
+        }
+      }
+
+      return [...results.values()].filter(Boolean);
     }
 
     let worksLoaded = false;
+
+    /* The site-built index: one file from this same site, no GitHub API limits. */
+    async function loadIndex(path) {
+      try {
+        const response = await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) return null;
+        const data = await response.json();
+        return Array.isArray(data) ? data : null;
+      } catch (error) {
+        return null;
+      }
+    }
 
     async function loadWorks() {
       worksGrid.innerHTML = `
@@ -2203,7 +2234,7 @@
         </div>`;
 
       try {
-        const items = await loadFolder("data/works");
+        const items = (await loadIndex("data/works-index.json")) || await loadFolder("data/works");
         allWorks = items
           .filter(work => work.titleBn)
           .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
@@ -2237,7 +2268,7 @@
 
     async function loadPhotos() {
       try {
-        const items = await loadFolder("data/photos");
+        const items = (await loadIndex("data/photos-index.json")) || await loadFolder("data/photos");
         photos = items
           .filter(photo => photo.image)
           .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
@@ -2485,6 +2516,23 @@
     let savedTheme = "dark";
     try { savedTheme = localStorage.getItem("theme") || "dark"; } catch (e) {}
     applyTheme(savedTheme);
+
+    /* Start every visit from the overview, with an empty search.
+       Browsers can restore old form values and page state when you come back. */
+    function resetArchive() {
+      workSearch.value = "";
+      activeCategory = "all";
+      document.querySelectorAll(".category-card").forEach(card =>
+        card.classList.toggle("active", card.dataset.category === "all"));
+    }
+
+    resetArchive();
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) {
+        resetArchive();
+        renderWorks();
+      }
+    });
 
     loadViews();
     loadWorks();
